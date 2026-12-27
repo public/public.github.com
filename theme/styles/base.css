@@ -4,7 +4,7 @@
   /* the scrollbar's space is always kept, so a page doesn't shift sideways between long and short views */
   html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
   html { font-size: var(--ma-root-size); }
-  body { margin: 0; background: var(--ma-bg); color: var(--ma-fg); font: var(--ma-weight) var(--ma-size-body) / var(--ma-lh) var(--ma-serif); font-optical-sizing: auto; }
+  body { margin: 0; background: var(--ma-bg); color: var(--ma-fg); font: var(--ma-weight) var(--ma-size-body) / var(--ma-lh) var(--ma-serif); }
   .ma-dark, .ma-light { background: var(--ma-bg); color: var(--ma-fg); }
   /* what the browser draws itself takes the page's roles, not its defaults, on each surface: the
      caret, native controls' accent and the scrollbar (all inherited), selected text, placeholders

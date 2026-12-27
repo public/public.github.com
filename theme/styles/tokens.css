@@ -29,17 +29,17 @@
     --ma-measure: none;                        /* a page's maximum width (.ma-grid); none: the window's */
 
     /* placement and size: components read these instead of having breakpoints of their own */
-    --ma-display-1-size: var(--ma-r5); --ma-display-1-lines: 2;
+    --ma-display-1-size: var(--ma-r5); --ma-display-1-lines: 2; --ma-display-1-spacing: -.02em;
     /* type weights by role, so a typeface swapped in is tuned here once; no part of ma sets a weight
-       or a variation axis of its own, and optical size always follows the type's size */
+       or a variation axis of its own. Display type's letter spacing is a token for each display size */
     --ma-weight: 400; --ma-weight-medium: 500; --ma-weight-strong: 600;
-    --ma-display-weight: 380;
+    --ma-display-weight: 400;
     /* type sizes by role, on eighth-steps of the ratio: unit x ratio^(n / --ma-steps). Every
        --ma-steps-th step is a whole step of the ratio scale, so text sizes and the r scale are one
        family; a different ratio, unit or step count retunes them all. No part of ma sets a size. The
        sizes themselves are with the scale below, so .ma-scale retunes them too. */
     --ma-steps: 8;
-    --ma-display-2-size: var(--ma-r5); --ma-display-2-lines: 2;
+    --ma-display-2-size: var(--ma-r5); --ma-display-2-lines: 2; --ma-display-2-spacing: -.02em;
     --ma-break-column: 2 / -2;                 /* a headline with [break] in .ma-grid: the content columns; on wide screens it reaches out */
     --ma-row-id: 2 / 4; --ma-row-main: 4 / 10; --ma-row-end: 10 / 13; --ma-row-wide: 4 / -1;
     /* a .ma-list row's places: on phones its id and state share the first line and its name, facts and
@@ -66,9 +66,9 @@
     --ma-history-inset: calc(100% - var(--ma-lh)) 0 0 0; --ma-history-space: var(--ma-lh);
 
     /* three voices: a person wrote this / you operate this / the machine reports this */
-    --ma-serif: Fraunces, Georgia, serif;
-    --ma-sans: "Instrument Sans", system-ui, sans-serif;
-    --ma-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --ma-serif: "IBM Plex Serif", "ma serif Georgia", "ma serif Times", "ma serif Noto", Georgia, serif;
+    --ma-sans: "IBM Plex Sans", "ma sans Arial", "ma sans Roboto", system-ui, sans-serif;
+    --ma-mono: "IBM Plex Mono", "ma mono Menlo", "ma mono Consolas", "ma mono Courier", ui-monospace, monospace;
 
     /* colour roles: A needs you, B informs, live means running */
     --ma-a: #ff48b0; --ma-a-ink: #c2006f; --ma-a-light: #ff7cc8;

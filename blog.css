@@ -1,5 +1,4 @@
 /* The blog's own styles, on ma's tokens and grid (theme/, copied at theme/COMMIT). No scripts. */
-:root { --ma-serif: Literata, Georgia, serif; --ma-sans: "IBM Plex Sans", system-ui, sans-serif; --ma-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
 .ma-sub { grid-column: 2 / -2; }
 .top { margin-top: var(--ma-lh); }
 .top p, footer p { font: var(--ma-weight-medium) var(--ma-size-label) / var(--ma-lh) var(--ma-sans); }
@@ -13,7 +12,7 @@ a:focus-visible { outline: 2px solid var(--ma-focus); outline-offset: 3px; }
 article :is(h1, .title) { overflow-wrap: anywhere; hyphens: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-article :is(h1, .title) { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var(--ma-lh) * 2) var(--ma-serif); }
+article :is(h1, .title) { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var(--ma-lh) * 2) var(--ma-serif); letter-spacing: var(--ma-display-1-spacing); }
 .title a { color: inherit; text-decoration: none; }
 .title a:hover { text-decoration: underline; }
 article + article { margin-top: calc(var(--ma-lh) * 5); }
