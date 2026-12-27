@@ -9,21 +9,16 @@ footer { margin-bottom: calc(var(--ma-lh) * 2); }
 footer a { margin-right: var(--ma-lh); }
 a:focus-visible { outline: 2px solid var(--ma-focus); outline-offset: 3px; }
 :is(.top, footer) a { display: inline-block; padding-block: var(--ma-h); margin-block: calc(var(--ma-h) * -1); }
-article h1, .posts h2 { overflow-wrap: anywhere; hyphens: auto; }
+article :is(h1, .title) { overflow-wrap: anywhere; hyphens: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.posts { list-style: none; margin: 0; padding: 0; row-gap: calc(var(--ma-lh) * 2); }
-.posts > li { grid-column: 1 / -1; }
-.posts time, .when { font: var(--ma-weight) var(--ma-size-small) / var(--ma-lh) var(--ma-mono); color: var(--ma-fg-2); }
-.posts time { grid-column: 1 / -1; }
-.posts li > div { grid-column: 1 / -1; }
-.posts h2 { font: var(--ma-weight) var(--ma-r4) / calc(var(--ma-h) * 3) var(--ma-serif); }
-.posts p { margin-top: var(--ma-h); max-width: 38rem; }
-.posts h2 a { color: inherit; text-decoration: none; }
-.posts h2 a:hover { text-decoration: underline; }
-
-article h1 { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var(--ma-lh) * 2) var(--ma-serif); }
-.when { grid-column: 1 / -1; margin-top: var(--ma-lh); }
+article :is(h1, .title) { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var(--ma-lh) * 2) var(--ma-serif); }
+.title a { color: inherit; text-decoration: none; }
+.title a:hover { text-decoration: underline; }
+article + article { margin-top: calc(var(--ma-lh) * 5); }
+.older { margin-top: calc(var(--ma-lh) * 5); }
+.older > * { grid-column: 1 / -1; }
+.when { grid-column: 1 / -1; margin-top: var(--ma-lh); font: var(--ma-weight) var(--ma-size-small) / var(--ma-lh) var(--ma-mono); color: var(--ma-fg-2); }
 .text { grid-column: 1 / -1; margin-top: calc(var(--ma-lh) * 2); max-width: 38rem; min-width: 0; overflow-wrap: break-word; }
 .text > * + * { margin-top: var(--ma-lh); }
 .text > * + :is(h2, h3) { margin-top: calc(var(--ma-lh) * 2); }
@@ -40,6 +35,5 @@ article h1 { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var
 .text img { display: block; max-width: 100%; height: auto; }
 
 @media (min-width: 56rem) {
-  .posts time { grid-column: 1 / 3; line-height: calc(var(--ma-h) * 3); }
-  .posts li > div, .text { grid-column: 3 / -1; }
+  .text { grid-column: 3 / -1; }
 }

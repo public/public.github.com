@@ -2,6 +2,13 @@
 layout: default
 ---
 <h1 class="visually-hidden">Posts</h1>
-<ol class="posts ma-sub">
-{% for post in site.posts %}<li class="ma-sub"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time><div><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p></div></li>
-{% endfor %}</ol>
+{% for post in site.posts limit: 10 %}<article class="ma-sub">
+<h2 class="title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+<p class="when"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time></p>
+<div class="text">
+{{ post.content }}
+</div>
+</article>
+{% endfor %}{% if site.posts.size > 10 %}<nav class="ma-sub older" aria-label="Older posts"><h2>Older posts</h2><ul>
+{% for post in site.posts offset: 10 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{% endfor %}</ul></nav>{% endif %}

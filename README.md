@@ -7,7 +7,7 @@
 
     ---
     title: The title
-    description: What it is about, for the front page and the feed.
+    description: What it is about, for search engines and the feed.
     ---
 
 and the rest is Markdown. After *Commit changes* it is online in about a minute. Pictures go in `images/` and
