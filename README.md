@@ -7,10 +7,10 @@
 
     ---
     title: The title
-    description: What it is about, for search engines and the feed.
+    description: What it is about, for the front page and the feed.
     ---
 
 and the rest is Markdown. After *Commit changes* it is online in about a minute. Pictures go in `images/` and
 are written `![what it shows](/images/name.png)`. A file in `_drafts` isn't published.
 
-`theme/` is a copy of [ma](https://github.com/public/ma)'s styles and fonts at `theme/COMMIT`; `blog.css` is the rest.
+`theme/` is a copy of [ma](https://github.com/public/ma)'s styles at `theme/COMMIT`, with the blog's own typefaces; `blog.css` is the rest.

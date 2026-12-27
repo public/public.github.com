@@ -1,4 +1,5 @@
 /* The blog's own styles, on ma's tokens and grid (theme/, copied at theme/COMMIT). No scripts. */
+:root { --ma-serif: Literata, Georgia, serif; --ma-sans: "IBM Plex Sans", system-ui, sans-serif; --ma-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
 .ma-sub { grid-column: 2 / -2; }
 .top { margin-top: var(--ma-lh); }
 .top p, footer p { font: var(--ma-weight-medium) var(--ma-size-label) / var(--ma-lh) var(--ma-sans); }
