@@ -1,4 +1,4 @@
-/* The blog's own styles, on ma's tokens and grid (ma/, copied at ma/COMMIT). No scripts. */
+/* The blog's own styles, on ma's tokens and grid (theme/, copied at theme/COMMIT). No scripts. */
 .ma-sub { grid-column: 2 / -2; }
 .top { margin-top: var(--ma-lh); }
 .top p, footer p { font: var(--ma-weight-medium) var(--ma-size-label) / var(--ma-lh) var(--ma-sans); }

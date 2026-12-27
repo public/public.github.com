@@ -13,4 +13,4 @@
 and the rest is Markdown. After *Commit changes* it is online in about a minute. Pictures go in `images/` and
 are written `![what it shows](/images/name.png)`. A file in `_drafts` isn't published.
 
-`ma/` is a copy of [ma](https://github.com/public/ma)'s styles and fonts at `ma/COMMIT`; `blog.css` is the rest.
+`theme/` is a copy of [ma](https://github.com/public/ma)'s styles and fonts at `theme/COMMIT`; `blog.css` is the rest.
