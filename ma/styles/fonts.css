@@ -1,0 +1,6 @@
+/* ma's two typefaces, self-hosted (no external requests): Fraunces (opsz 9-144, wght 300-700,
+   roman and italic) for the human voice, Instrument Sans (wght 400-700) for the interface.
+   Latin subsets, ~160 KB in all; scripts/fonts.sh rebuilds them. Both are under the SIL OFL. */
+@font-face { font-family: Fraunces; src: url("../fonts/Fraunces.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: Fraunces; src: url("../fonts/Fraunces-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/InstrumentSans.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }

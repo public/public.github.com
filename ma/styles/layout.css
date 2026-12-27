@@ -1,0 +1,30 @@
+/* ma layout: the page's own grid. Components opt into it with subgrid (this works across shadow
+   roots: layout follows the composed tree). Left edges: column 1 or column 4. */
+
+@layer ma.layout {
+  .ma-grid {
+    --ma-m: var(--ma-margin); --ma-g: var(--ma-gutter);
+    display: grid; position: relative; align-items: start;
+    grid-template-columns: var(--ma-m) repeat(var(--ma-columns), minmax(0, 1fr)) var(--ma-m);
+    column-gap: var(--ma-g);
+    /* the page's measure: how wide it may grow (none: the window's width). Centred when it stops. */
+    max-width: var(--ma-measure, none); margin-inline: auto;
+  }
+  .ma-grid > * { grid-column: 2 / -2; }
+  /* a headline's deliberate break (<ma-headline break>), placed here: a rule outside its shadow root
+     beats its own :host styles, so the break must be in the page's grid rules to take effect */
+  .ma-grid > [break] { grid-column: var(--ma-break-column); }
+
+  .ma-sub { display: grid; grid-template-columns: subgrid; }
+
+  /* structure overlay: <html data-ma-structure> shows columns, baselines and half-baselines */
+  [data-ma-structure] .ma-grid::before {
+    content: ""; position: absolute; z-index: 1000; pointer-events: none;
+    inset: 0 calc(var(--ma-m) + var(--ma-g));
+    background:
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--ma-lh) - 1px), color-mix(in srgb, var(--ma-b) 35%, transparent) calc(var(--ma-lh) - 1px) var(--ma-lh)),
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--ma-h) - 1px), color-mix(in srgb, var(--ma-b) 12%, transparent) calc(var(--ma-h) - 1px) var(--ma-h)),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--ma-a) 10%, transparent) 0 calc((100% - (var(--ma-columns) - 1) * var(--ma-g)) / var(--ma-columns)), transparent 0 calc((100% - (var(--ma-columns) - 1) * var(--ma-g)) / var(--ma-columns) + var(--ma-g)));
+  }
+  [data-ma-structure] [data-ma-break] { outline: 2px solid var(--ma-a); outline-offset: 2px; }
+}

@@ -1,0 +1,214 @@
+/* ma tokens. Every value on a page should come from here, and every one can be overridden on
+   :root or on any element (it then applies to that subtree).
+
+   Proportion: a Modulor-style series. Red steps are phi^n rem; blue steps are double the red.
+   Rhythm: the baseline is 1.618rem; the vertical unit is half of it (--ma-h). Every line height,
+   gap, padding and control height is a whole number of --ma-h.
+   Surfaces: roles keep their names and change their values: light or dark as the system is set,
+   .ma-light or .ma-dark to force one.
+   Motion: durations live here only. Reduced motion is handled in this one place: it collapses every
+   duration that moves something, and keeps the afterglow, which only fades. */
+
+@layer ma.tokens {
+  :root {
+    /* two knobs make the whole scale: change either and every size and the rhythm follow */
+    --ma-unit: 1rem;
+    --ma-ratio: 1.618;
+
+    /* controls: how many half-baselines a control is tall. Three where the pointer is fine; four
+       where it is a finger (52px on a phone, above the 44px touch-target minimum) */
+    --ma-control: 3;
+    --ma-chip: var(--ma-lh);                   /* a filter's height (button.ma-filter): one baseline, a control's on a touch screen.
+                                                  A .ma-chip is a label, not a control: it stays one baseline */
+
+    /* the grid */
+    --ma-root-size: 100%;                      /* the root font size: every rem in ma follows it (112.5% from 64rem) */
+    --ma-columns: 12;
+    --ma-margin: var(--ma-r3);
+    --ma-gutter: var(--ma-r2);
+    --ma-measure: none;                        /* a page's maximum width (.ma-grid); none: the window's */
+
+    /* placement and size: components read these instead of having breakpoints of their own */
+    --ma-display-1-size: var(--ma-r5); --ma-display-1-lines: 2;
+    /* type weights by role, so a typeface swapped in is tuned here once; no part of ma sets a weight
+       or a variation axis of its own, and optical size always follows the type's size */
+    --ma-weight: 400; --ma-weight-medium: 500; --ma-weight-strong: 600;
+    --ma-display-weight: 380;
+    /* type sizes by role, on eighth-steps of the ratio: unit x ratio^(n / --ma-steps). Every
+       --ma-steps-th step is a whole step of the ratio scale, so text sizes and the r scale are one
+       family; a different ratio, unit or step count retunes them all. No part of ma sets a size. The
+       sizes themselves are with the scale below, so .ma-scale retunes them too. */
+    --ma-steps: 8;
+    --ma-display-2-size: var(--ma-r5); --ma-display-2-lines: 2;
+    --ma-break-column: 2 / -2;                 /* a headline with [break] in .ma-grid: the content columns; on wide screens it reaches out */
+    --ma-row-id: 2 / 4; --ma-row-main: 4 / 10; --ma-row-end: 10 / 13; --ma-row-wide: 4 / -1;
+    /* a .ma-list row's places: on phones its id and state share the first line and its name, facts and
+       actions each take the width under them; on wide screens they take <ma-row>'s columns */
+    --ma-list-id: 2 / 7; --ma-list-end: 7 / 13; --ma-list-name: 2 / -1; --ma-list-sub: 2 / -1;
+    --ma-list-actions: 2 / -1; --ma-list-actions-justify: flex-start;
+    /* headings below the page's title, by role: h2 a section, h3 a group in it, h4 an item */
+    --ma-h2-size: var(--ma-size-lede); --ma-h3-size: var(--ma-size-large); --ma-h4-size: var(--ma-size-body);
+    /* how text breaks into lines: running text avoids a short last line and an uneven right edge
+       (pretty); headings share their words evenly between their lines (balance). Neither changes a
+       word, a size or the spacing; a browser without them breaks lines as it always has. */
+    --ma-wrap-text: pretty; --ma-wrap-heading: balance;
+    /* a form (.ma-form): on phones each label above its field, both across the form; on wide screens
+       the label at the section edge and the field from the reading edge, where row names start.
+       --ma-form-beside is 1 where labels sit beside their fields: a label is then a control tall */
+    --ma-form-label: 1 / -1; --ma-form-field: 1 / -1; --ma-form-beside: 0;
+    /* the sheet: a bottom sheet on phones, a full-height panel at the right on wide screens */
+    --ma-sheet-inset: auto 0 0 0; --ma-sheet-width: 100%; --ma-sheet-height: auto; --ma-sheet-max-height: 85dvh;
+    --ma-sheet-radius: var(--ma-r4) var(--ma-r4) 0 0; --ma-sheet-from: 0 100%; --ma-sheet-handle: block;
+    /* the place nav: a bar at the bottom, in reach of the thumb, on phones; in the top bar on wide screens */
+    --ma-nav-position: fixed; --ma-nav-inset: auto 0 0 0; --ma-nav-justify: space-around; --ma-nav-gap: 0; --ma-nav-pad: 0; --ma-nav-wrap: wrap;
+    /* a heading's history field (<ma-history>): a one-line band under the heading on phones, where
+       there is no room beside the words; behind the heading, reaching half a line above it, on wide screens */
+    --ma-history-inset: calc(100% - var(--ma-lh)) 0 0 0; --ma-history-space: var(--ma-lh);
+
+    /* three voices: a person wrote this / you operate this / the machine reports this */
+    --ma-serif: Fraunces, Georgia, serif;
+    --ma-sans: "Instrument Sans", system-ui, sans-serif;
+    --ma-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* colour roles: A needs you, B informs, live means running */
+    --ma-a: #ff48b0; --ma-a-ink: #c2006f; --ma-a-light: #ff7cc8;
+    --ma-b: #0078bf; --ma-b-ink: #005f99; --ma-b-light: #5cb8ff;
+    --ma-live: #ffd23f; --ma-live-ink: #8a6200;   /* live, and its darker form for text and marks on light */
+
+
+    /* motion: curvature-continuous curves and four durations */
+    --ma-settle: cubic-bezier(.34, 1.32, .5, 1);
+    --ma-glide: cubic-bezier(.22, .68, .16, 1);
+    --ma-t1: .236s; --ma-t2: .382s; --ma-t3: .618s; --ma-t4: 1s;
+    --ma-through: .7s;                         /* moving between rooms */
+    --ma-dim: brightness(.72) saturate(.85);   /* what is not where to look */
+    --ma-spin: 1.2s;                           /* one turn of a running indicator */
+    --ma-dwell: .5s; --ma-leave: .3s;          /* settle before going inside; grace before leaving */
+
+    /* motion by how often a person meets it: the more often, the less it moves.
+       Productive: what happens many times a day (filtering, opening a row, switching a view): short.
+       Expressive: rare moments worth noticing (a refusal, a first approval, something settling): longer.
+       Spatial curves move things (position, size) and may overshoot; effects curves change opacity
+       and colour and never overshoot, since a colour past its value and back reads as a flicker.
+       The durations follow --ma-t1 and --ma-t3, so reduced motion collapses them with the rest. */
+    --ma-productive: var(--ma-t1);
+    --ma-expressive: var(--ma-t3);
+    --ma-productive-spatial: var(--ma-glide);              /* no overshoot: seen too often to bounce */
+    --ma-productive-effects: cubic-bezier(.2, 0, 0, 1);
+    --ma-expressive-spatial: var(--ma-settle);             /* overshoots a little and comes to rest */
+    --ma-expressive-effects: cubic-bezier(.3, 0, .1, 1);
+    /* afterglow: how long a just-changed thing stays lit as it fades out, so someone who looks back
+       sees what changed. Opacity only, never movement. Reduced motion deliberately keeps it: a fade
+       does not move anything, and collapsing it would remove the cue before anyone could see it. */
+    --ma-afterglow: 3s;
+
+  }
+
+  /* the scale, derived from the two knobs. Custom properties are computed where they are declared,
+     so a different --ma-unit or --ma-ratio on part of a page needs the .ma-scale class there too:
+     <section class="ma-scale" style="--ma-ratio: 1.5"> */
+  :root, .ma-scale {
+    --ma-r1: calc(var(--ma-unit) * pow(var(--ma-ratio), -2));
+    --ma-r2: calc(var(--ma-unit) / var(--ma-ratio));
+    --ma-r3: var(--ma-unit);
+    --ma-r4: calc(var(--ma-unit) * var(--ma-ratio));
+    --ma-r5: calc(var(--ma-unit) * pow(var(--ma-ratio), 2));
+    --ma-r6: calc(var(--ma-unit) * pow(var(--ma-ratio), 3));
+    --ma-r7: calc(var(--ma-unit) * pow(var(--ma-ratio), 4));
+    --ma-b2: calc(var(--ma-r1) * 2); --ma-b3: calc(var(--ma-r2) * 2); --ma-b4: calc(var(--ma-r3) * 2);
+    --ma-b5: calc(var(--ma-r4) * 2); --ma-b6: calc(var(--ma-r5) * 2);
+
+    --ma-size-lede: calc(var(--ma-unit) * pow(var(--ma-ratio), 4 / var(--ma-steps)));     /* a lede, a reading line */
+    --ma-size-large: calc(var(--ma-unit) * pow(var(--ma-ratio), 1 / var(--ma-steps)));    /* headings inside parts, docs reading text */
+    --ma-size-body: var(--ma-unit);                                                      /* running text */
+    --ma-size-control: calc(var(--ma-unit) * pow(var(--ma-ratio), -1 / var(--ma-steps))); /* inputs, row names, choices */
+    --ma-size-label: calc(var(--ma-unit) * pow(var(--ma-ratio), -2 / var(--ma-steps)));   /* buttons, labels, notes, tables */
+    --ma-size-small: calc(var(--ma-unit) * pow(var(--ma-ratio), -3 / var(--ma-steps)));   /* ids, secondary text, code */
+    --ma-size-micro: calc(var(--ma-unit) * pow(var(--ma-ratio), -4 / var(--ma-steps)));   /* small machine labels */
+    --ma-size-tiny: calc(var(--ma-unit) * pow(var(--ma-ratio), -6 / var(--ma-steps)));    /* key caps */
+
+    --ma-lh: var(--ma-r4);
+    --ma-h: calc(var(--ma-lh) / 2);
+  }
+
+  @media (pointer: coarse) { :root { --ma-control: 4; --ma-chip: calc(var(--ma-h) * 4); } }
+
+  /* the narrowest phones: a list row's end takes a column from its name, so it stays on one line */
+  @media (width < 22.5rem) {
+    :root { --ma-row-main: 4 / 9; --ma-row-end: 9 / 13; }
+  }
+
+  /* the one layout breakpoint: everything that changes in layout on wide screens changes here. (The
+     root size steps up once more, at 64rem, at the end of this file: a size, not a layout.) */
+  @media (min-width: 56rem) {
+    :root {
+      --ma-margin: var(--ma-r5); --ma-gutter: var(--ma-r4);
+      --ma-display-1-size: var(--ma-r7); --ma-display-1-lines: 4;
+      --ma-display-2-size: var(--ma-r6); --ma-display-2-lines: 3;
+      --ma-break-column: 2 / 12;
+      --ma-row-id: 2 / 3; --ma-row-main: 3 / 10; --ma-row-wide: 3 / -1;
+      --ma-list-id: 2 / 3; --ma-list-name: 3 / 10; --ma-list-end: 10 / 13; --ma-list-sub: 3 / 10; --ma-list-actions: 10 / 13; --ma-list-actions-justify: flex-end;
+      --ma-form-label: 1 / 3; --ma-form-field: 3 / 10; --ma-form-beside: 1;
+      --ma-sheet-inset: 0 calc(100% - 100vw) 0 auto;   /* out over the scrollbar's gutter, to the window's edge */ --ma-sheet-width: 480px; --ma-sheet-height: 100dvh; --ma-sheet-max-height: 100dvh;
+      --ma-sheet-radius: 0; --ma-sheet-from: 100% 0; --ma-sheet-handle: none;
+      --ma-nav-position: static; --ma-nav-inset: auto; --ma-nav-justify: flex-start; --ma-nav-gap: var(--ma-r4); --ma-nav-pad: var(--ma-r3); --ma-nav-wrap: nowrap;
+      --ma-history-inset: calc(var(--ma-h) * -1) 0 0 0; --ma-history-space: 0px;
+    }
+  }
+
+  /* surfaces. The page follows the system's light or dark setting; .ma-light and .ma-dark force
+     either, on the page or on any part of it. (The dark values appear twice, for the class and for
+     the system setting: keep the two in step; a test compares them.) */
+  :root, .ma-light {
+    --ma-bg: #fafaf7; --ma-fg: #1d1b36; --ma-fg-2: #5a566b; --ma-rule: #dedde3; --ma-raised: #f0efea;
+    --ma-act-bg: var(--ma-fg); --ma-act-fg: var(--ma-bg); --ma-act-hover: var(--ma-a-text);
+    --ma-a-text: var(--ma-a-ink); --ma-b-text: var(--ma-b-ink); --ma-live-text: var(--ma-live-ink); --ma-focus: var(--ma-a);
+    --ma-mix-layers: block; --ma-mix-src: transparent;   /* colour layers show on light */
+    --ma-mark-blend: multiply; --ma-mark-opacity: 1;      /* the hand-drawn stroke: inked into a light page */
+    --ma-disabled-bg: var(--ma-raised); --ma-disabled-fg: var(--ma-fg-2); --ma-disabled-edge: var(--ma-fg-2);   /* a control you can't use yet: 3:1 edge, 4.5:1 label */
+    --ma-selection-bg: var(--ma-fg); --ma-selection-fg: var(--ma-bg); --ma-caret: var(--ma-a-text); --ma-accent: var(--ma-fg); --ma-scrollbar: var(--ma-fg-2); --ma-placeholder: var(--ma-fg-2); --ma-link: var(--ma-b-text);
+    /* what the browser draws itself: selected text filled in ink, the caret in colour A's text form, native controls' accent in ink, the scrollbar's thumb and placeholders in the secondary text colour, links in colour B's text form */
+    color-scheme: light;
+  }
+  .ma-dark {
+    --ma-bg: #121217; --ma-fg: #e9e6dd; --ma-fg-2: #9a98a6; --ma-rule: #2c2c36; --ma-raised: #1b1b22;
+    --ma-act-bg: var(--ma-fg); --ma-act-fg: var(--ma-bg); --ma-act-hover: var(--ma-live);
+    --ma-a-text: var(--ma-a-light); --ma-b-text: var(--ma-b-light); --ma-live-text: var(--ma-live); --ma-focus: var(--ma-a-light);
+    --ma-mix-layers: none; --ma-mix-src: currentColor;   /* plain text on dark */
+    --ma-mark-blend: normal; --ma-mark-opacity: .38;      /* on dark, laid over, faint, so light text reads */
+    --ma-disabled-bg: var(--ma-raised); --ma-disabled-fg: var(--ma-fg-2); --ma-disabled-edge: var(--ma-fg-2);   /* a control you can't use yet: 3:1 edge, 4.5:1 label */
+    --ma-selection-bg: var(--ma-fg); --ma-selection-fg: var(--ma-bg); --ma-caret: var(--ma-a-text); --ma-accent: var(--ma-fg); --ma-scrollbar: var(--ma-fg-2); --ma-placeholder: var(--ma-fg-2); --ma-link: var(--ma-b-text);
+    /* what the browser draws itself: selected text filled in ink, the caret in colour A's text form, native controls' accent in ink, the scrollbar's thumb and placeholders in the secondary text colour, links in colour B's text form */
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.ma-light) {
+      --ma-bg: #121217; --ma-fg: #e9e6dd; --ma-fg-2: #9a98a6; --ma-rule: #2c2c36; --ma-raised: #1b1b22;
+      --ma-act-bg: var(--ma-fg); --ma-act-fg: var(--ma-bg); --ma-act-hover: var(--ma-live);
+      --ma-a-text: var(--ma-a-light); --ma-b-text: var(--ma-b-light); --ma-live-text: var(--ma-live); --ma-focus: var(--ma-a-light);
+      --ma-mix-layers: none; --ma-mix-src: currentColor;   /* plain text on dark */
+    --ma-mark-blend: normal; --ma-mark-opacity: .38;      /* on dark, laid over, faint, so light text reads */
+    --ma-disabled-bg: var(--ma-raised); --ma-disabled-fg: var(--ma-fg-2); --ma-disabled-edge: var(--ma-fg-2);   /* a control you can't use yet: 3:1 edge, 4.5:1 label */
+    --ma-selection-bg: var(--ma-fg); --ma-selection-fg: var(--ma-bg); --ma-caret: var(--ma-a-text); --ma-accent: var(--ma-fg); --ma-scrollbar: var(--ma-fg-2); --ma-placeholder: var(--ma-fg-2); --ma-link: var(--ma-b-text);
+    /* what the browser draws itself: selected text filled in ink, the caret in colour A's text form, native controls' accent in ink, the scrollbar's thumb and placeholders in the secondary text colour, links in colour B's text form */
+      color-scheme: dark;
+    }
+  }
+
+  /* two colour pairs, to show the roles are swappable */
+  [data-ma-pair="b"] {
+    --ma-a: #ff6c2f; --ma-a-ink: #a8380a; --ma-a-light: #ff9a66;
+    --ma-b: #00838a; --ma-b-ink: #006a70; --ma-b-light: #4fd1c5;
+  }
+
+  /* the one place reduced motion is handled: every transition that moves something becomes
+     (almost) instant (--ma-productive and --ma-expressive follow --ma-t1 and --ma-t3), and anything
+     that loops (the running arc's spin) stops, because a 0s loop does not move. --ma-afterglow stays: it is an
+     opacity-only fade, and the cue it carries would be lost at 1ms (see its comment above). */
+  @media (prefers-reduced-motion: reduce) {
+    :root { --ma-t1: 1ms; --ma-t2: 1ms; --ma-t3: 1ms; --ma-t4: 1ms; --ma-through: 1ms; --ma-spin: 0s; }
+  }
+
+  /* large screens read from further away: ma's whole scale steps up a little */
+  @media (min-width: 64rem) { :root { --ma-root-size: 112.5%; } }
+}

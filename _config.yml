@@ -1,0 +1,12 @@
+title: Alex Stapleton
+url: https://public.github.io
+baseurl: ""
+repository: public/public.github.io
+permalink: /:year/:title/
+timezone: Europe/London
+markdown: kramdown
+plugins: [jekyll-feed, jekyll-seo-tag]
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }
+exclude: [README.md]

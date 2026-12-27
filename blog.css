@@ -1,0 +1,45 @@
+/* The blog's own styles, on ma's tokens and grid (ma/, copied at ma/COMMIT). No scripts. */
+.ma-sub { grid-column: 2 / -2; }
+.top { margin-top: var(--ma-lh); }
+.top p, footer p { font: var(--ma-weight-medium) var(--ma-size-label) / var(--ma-lh) var(--ma-sans); }
+.top a, footer a { color: var(--ma-fg); text-decoration: none; }
+:is(.top, footer) a:hover { text-decoration: underline; }
+main { margin-block: calc(var(--ma-lh) * 3); }
+footer { margin-bottom: calc(var(--ma-lh) * 2); }
+footer a { margin-right: var(--ma-lh); }
+a:focus-visible { outline: 2px solid var(--ma-focus); outline-offset: 3px; }
+:is(.top, footer) a { display: inline-block; padding-block: var(--ma-h); margin-block: calc(var(--ma-h) * -1); }
+article h1, .posts h2 { overflow-wrap: anywhere; hyphens: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.posts { list-style: none; margin: 0; padding: 0; row-gap: calc(var(--ma-lh) * 2); }
+.posts > li { grid-column: 1 / -1; }
+.posts time, .when { font: var(--ma-weight) var(--ma-size-small) / var(--ma-lh) var(--ma-mono); color: var(--ma-fg-2); }
+.posts time { grid-column: 1 / -1; }
+.posts li > div { grid-column: 1 / -1; }
+.posts h2 { font: var(--ma-weight) var(--ma-r4) / calc(var(--ma-h) * 3) var(--ma-serif); }
+.posts p { margin-top: var(--ma-h); max-width: 38rem; }
+.posts h2 a { color: inherit; text-decoration: none; }
+.posts h2 a:hover { text-decoration: underline; }
+
+article h1 { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var(--ma-lh) * 2) var(--ma-serif); }
+.when { grid-column: 1 / -1; margin-top: var(--ma-lh); }
+.text { grid-column: 1 / -1; margin-top: calc(var(--ma-lh) * 2); max-width: 38rem; min-width: 0; overflow-wrap: break-word; }
+.text > * + * { margin-top: var(--ma-lh); }
+.text > * + :is(h2, h3) { margin-top: calc(var(--ma-lh) * 2); }
+.text > :is(h2, h3) + * { margin-top: var(--ma-h); }
+.text :is(ul, ol) { margin-bottom: 0; padding-left: 1.25em; }
+.text li + li { margin-top: var(--ma-h); }
+.text :is(code, pre) { font-family: var(--ma-mono); font-size: var(--ma-size-small); }
+.text pre { margin: 0; padding: var(--ma-h); background: var(--ma-raised); overflow-x: auto; line-height: var(--ma-lh); }
+.text :not(pre) > code { line-height: 0; }
+.text table { display: block; overflow-x: auto; border-collapse: collapse; }
+.text :is(th, td) { padding: 0 var(--ma-lh) 0 0; text-align: left; vertical-align: top; }
+.text :is(blockquote, li) > p + p { margin-top: var(--ma-lh); }
+.text blockquote { padding-left: var(--ma-lh); box-shadow: inset 2px 0 var(--ma-rule); font-style: italic; }
+.text img { display: block; max-width: 100%; height: auto; }
+
+@media (min-width: 56rem) {
+  .posts time { grid-column: 1 / 3; line-height: calc(var(--ma-h) * 3); }
+  .posts li > div, .text { grid-column: 3 / -1; }
+}

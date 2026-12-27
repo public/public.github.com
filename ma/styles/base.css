@@ -1,0 +1,30 @@
+/* ma base: the page surface and text on the baseline. */
+@layer ma.base {
+  *, *::before, *::after { box-sizing: border-box; }
+  /* the scrollbar's space is always kept, so a page doesn't shift sideways between long and short views */
+  html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+  html { font-size: var(--ma-root-size); }
+  body { margin: 0; background: var(--ma-bg); color: var(--ma-fg); font: var(--ma-weight) var(--ma-size-body) / var(--ma-lh) var(--ma-serif); font-optical-sizing: auto; }
+  .ma-dark, .ma-light { background: var(--ma-bg); color: var(--ma-fg); }
+  /* what the browser draws itself takes the page's roles, not its defaults, on each surface: the
+     caret, native controls' accent and the scrollbar (all inherited), selected text, placeholders
+     and links. A browser default link is #00e on dark: under the contrast floor. */
+  :where(html, .ma-dark, .ma-light) { caret-color: var(--ma-caret); accent-color: var(--ma-accent); scrollbar-color: var(--ma-scrollbar) transparent; }
+  ::selection { background: var(--ma-selection-bg); color: var(--ma-selection-fg); }
+  ::placeholder { color: var(--ma-placeholder); opacity: 1; }
+  :where(a:any-link) { color: var(--ma-link); text-decoration-thickness: from-font; text-underline-offset: .2em; }
+  :where(h1, h2, h3, h4, p, blockquote, figure) { margin: 0; }
+  /* line breaks: every text sets a calm right edge with no one-word last line (it inherits, into
+     components too), and headings share their words evenly between their lines. */
+  body { text-wrap: var(--ma-wrap-text); }
+  :where(h1, h2, h3, h4, h5, h6) { text-wrap: var(--ma-wrap-heading); }
+  /* headings below the page's title (an <ma-headline>), in the interface voice, one baseline each, so
+     a level reads at a glance: h2 a section, h3 a group in it, h4 an item. Sizes from --ma-h2-size,
+     --ma-h3-size and --ma-h4-size; a heading never falls back to body text or the machine voice. */
+  :where(h2) { font: var(--ma-weight-strong) var(--ma-h2-size) / var(--ma-lh) var(--ma-sans); }
+  :where(h3) { font: var(--ma-weight-strong) var(--ma-h3-size) / var(--ma-lh) var(--ma-sans); }
+  :where(h4) { font: var(--ma-weight-medium) var(--ma-h4-size) / var(--ma-lh) var(--ma-sans); }
+  /* hidden means hidden: every ma rule that sets display (.ma-sub, a part, a component's :host)
+     would otherwise beat the browser's own [hidden]. until-found keeps its own behaviour. */
+  :where([hidden]:not([hidden="until-found"])) { display: none !important; }
+}

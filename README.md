@@ -1,0 +1,16 @@
+# The blog
+
+<https://public.github.io>, built by GitHub Pages itself from the files here (Jekyll).
+
+**Write a post:** add a file to `_posts` named `2026-12-27-a-short-name.md`. On GitHub, on a phone too: open
+[`_posts`](_posts), *Add file*, *Create new file*. It starts with
+
+    ---
+    title: The title
+    description: What it is about, for the front page and the feed.
+    ---
+
+and the rest is Markdown. After *Commit changes* it is online in about a minute. Pictures go in `images/` and
+are written `![what it shows](/images/name.png)`. A file in `_drafts` isn't published.
+
+`ma/` is a copy of [ma](https://github.com/public/ma)'s styles and fonts at `ma/COMMIT`; `blog.css` is the rest.

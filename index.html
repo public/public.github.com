@@ -1,1 +1,7 @@
-derp
+---
+layout: default
+---
+<h1 class="visually-hidden">Posts</h1>
+<ol class="posts ma-sub">
+{% for post in site.posts %}<li class="ma-sub"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time><div><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p></div></li>
+{% endfor %}</ol>
