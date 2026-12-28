@@ -3,7 +3,7 @@ layout: default
 ---
 <h1 class="visually-hidden">Posts</h1>
 {% for post in site.posts limit: 10 %}<article class="ma-sub">
-<h2 class="title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+<h2 class="title"><a href="{{ post.url | relative_url }}">{% if post.mark %}{% capture marked %}<mark>{{ post.mark }}</mark>{% endcapture %}{{ post.title | replace_first: post.mark, marked }}{% else %}{{ post.title }}{% endif %}</a></h2>
 <p class="when"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time></p>
 <div class="text">
 {{ post.content }}

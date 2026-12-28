@@ -13,6 +13,11 @@ article :is(h1, .title) { overflow-wrap: anywhere; hyphens: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 article :is(h1, .title) { grid-column: 1 / -1; font: var(--ma-weight) var(--ma-r5) / calc(var(--ma-lh) * 2) var(--ma-serif); letter-spacing: var(--ma-display-1-spacing); }
+/* The words a post names in `mark:` get a stroke of yellow highlighter, real ink from Pen (ink/). The picture is one line
+   tall; its ends keep their shape, the middle stretches, and each line the words wrap onto gets a stroke of its own. */
+mark { background: none; color: inherit; hyphens: manual; border: 0 solid transparent; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  border-image: url(ink/mark-light.webp) 0 72 fill / 0 .5em / 0 .29em stretch; }
+@media (prefers-color-scheme: dark) { mark { color: #17171c; border-image-source: url(ink/mark-dark.webp); } }
 .title a { color: inherit; text-decoration: none; }
 .title a:hover { text-decoration: underline; }
 article + article { margin-top: calc(var(--ma-lh) * 5); }

@@ -7,10 +7,12 @@
 
     ---
     title: The title
+    mark: title
     description: What it is about, for the front page and the feed.
     ---
 
-and the rest is Markdown. After *Commit changes* it is online in about a minute. Pictures go in `images/` and
+and the rest is Markdown. `mark` is optional: those words of the title get the highlighter, and have to be written as they
+are in the title. After *Commit changes* it is online in about a minute. Pictures go in `images/` and
 are written `![what it shows](/images/name.png)`. A file in `_drafts` isn't published.
 
 `theme/` is a copy of [ma](https://github.com/public/ma)'s styles at `theme/COMMIT`, with the blog's own typefaces; `blog.css` is the rest.

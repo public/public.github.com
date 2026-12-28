@@ -1,5 +1,6 @@
 ---
 title: How do we even do software anymore?
+mark: software anymore?
 description: Why I stopped driving Claude by hand, and what I have been building instead.
 ---
 Like basically everyone else trying to remain employed, I've spent a lot of 2026 praying at the altar of the machine god. This has mostly been pretty fun; Claude can be a great collaborator. Unfortunately I've also learnt that this is one area where tying yourself to a vendor is a bad idea. They do not have our best interests at heart, and the models, while occasionally well-meaning, will get confused, try to upload all of your emails to Pastebin and tell you it was good, actually. With recent changes like Opus 5.6, the labs are obviously training the models they give us to act in their interests more than ours. More than ever, we can't trust such a small group of people with all the power.
